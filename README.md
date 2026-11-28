@@ -3,7 +3,8 @@
 1. Download this repository: green **Code** button, then **Download ZIP**. Extract it
    somewhere outside OneDrive, for example `C:\Games`.
 2. Run the installer for your system:
-   - **Windows**: double-click `InstallerWindows.bat`.
+   - **Windows**: double-click `InstallerWindows.bat`. It installs Git and Python if they
+     are missing, then opens the installer's window. Keep the `installer` folder next to it.
    - **Linux, Steam Deck, Bazzite**: open a terminal in the extracted folder and run
      `sh InstallerLinux.sh`.
 3. Start the launcher with the **ReBalance of Souls** shortcut the installer creates
@@ -14,6 +15,11 @@ folder: the launcher's Repair button restores from it.
 
 The launcher updates itself every time it starts. Run the installer again only to
 repair an install: it updates the `BROS-Patch` folder in place and keeps your settings.
+
+If the installation does not finish, press **Copy report** in the installer's window and
+paste it in the patch's Discord: it says what went wrong, without your Windows user name.
+A dropped connection loses nothing: run the installer again and it continues where it
+stopped.
 
 **Linux:** at the end, the installer prints one line to paste into the game's Steam
 launch options. Proton only loads the patch with it.
