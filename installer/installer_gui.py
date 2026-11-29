@@ -271,17 +271,29 @@ def github_slug(url):
 
 
 def find_git():
-    """git.exe as the batch file looks for it: the PATH, then where Git's installer puts it."""
+    """git.exe as the batch file looks for it: the PATH, then where Git's installer puts it (ProgramW6432 first: a
+    32-bit Python's ProgramFiles is the x86 folder)."""
     found = shutil.which("git")
     if found:
         return found
-    for base in (os.environ.get("ProgramFiles"), os.environ.get("LOCALAPPDATA") and
+    for base in (os.environ.get("ProgramW6432"), os.environ.get("ProgramFiles"), os.environ.get("LOCALAPPDATA") and
                  os.path.join(os.environ["LOCALAPPDATA"], "Programs"), os.environ.get("ProgramFiles(x86)")):
         if base:
             p = os.path.join(base, "Git", "cmd", "git.exe")
             if os.path.exists(p):
                 return p
     return "git"
+
+
+def put_git_on_path(git):
+    """git.exe's folder first on this process's PATH when "git" by name is not found there (2026-11-29). The window
+    runs git by its full path, but release_files.py runs "git" by name (index-pack), and a Git the batch file has
+    just installed is on the PATH of new windows only. Never raises."""
+    try:
+        if git and os.path.isabs(git) and os.path.isfile(git) and not shutil.which("git"):
+            os.environ["PATH"] = os.path.dirname(git) + os.pathsep + os.environ.get("PATH", "")
+    except Exception:
+        pass
 
 
 def console_python():
@@ -354,6 +366,7 @@ class Engine(object):
         self.dest = os.path.abspath(dest)
         self.repo = repo
         self.git = git or find_git()
+        put_git_on_path(self.git)
         self.python = python or console_python()
         self.report = report or Report()
         self.log = log or Log()
